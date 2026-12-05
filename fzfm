@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # Author: Barret E (2026) <https://github.com/archusXIV/fzfm>
-# Script name: fzfm version 0.2.23
+# Script name: fzfm version 0.2.24
 # License: GPLv2
 #
 # A simple terminal file manager using fzf, with expected functionalities.
@@ -19,7 +19,7 @@
 export SHELL="/bin/bash"
 shopt -s checkwinsize
 
-VERSION="0.2.23"
+VERSION="0.2.24"
 NAME=$(basename "$0")
 CONFIG_DIR="$HOME/.config/fzfm"
 CONFIG="$CONFIG_DIR/fzfmrc"
@@ -59,7 +59,6 @@ declare -a deps=(
 
 pkgs=("${deps[@]:0:10}")
 n=1
-
 for dep in "${deps[@]}"; do
     if (( n <= ${#pkgs[@]} )); then
         command -v "$dep" >&2 || {
@@ -229,6 +228,7 @@ while true; do
     # defined settings (if not set) for dynamic changes
     : "${LINES:=35}"
     : "${COLUMNS:=130}"
+    : "${BORDER:=rounded}"
     : "${PREVIEW_POS:=right}"
     : "${PREVIEW_WIDTH:="65%"}"
     : "${THEME:=default}"
@@ -260,23 +260,24 @@ while true; do
         --bind ctrl-r:accept,ctrl-t:accept,ctrl-x:accept,ctrl-y:accept
         --bind ctrl-w:accept,right:accept,left:accept
         --border-label-pos=bottom
-        --border=rounded
+        --border=$BORDER
         --color 'list-label:bold:red,input-label:bold:cyan,header-label:bold:yellow'
         --cycle
+        --ghost='...'
         --header-border=rounded
         --header-label ' selected file perms '
         --header-label-pos=top
+        --height 100%
         --info=inline-right
         --input-border=rounded
         --input-label ' filter box '
         --input-label-pos=top
-        --height 100%
         --list-border=rounded
         --list-label-pos=top
         --multi
         --preview-window=${active_preview_pos}:${PREVIEW_WIDTH}
         --pointer='${POINTER_SHAPE}'
-        --reverse
+        --layout=reverse
         --scroll-off=5
     "
 
@@ -421,6 +422,7 @@ while true; do
         ;;
         ctrl-e)
             tput clear
+            __dotsAreSelected && continue
             if [[ $selection =~ ${EDITOR_EXTS}$ || $OPEN_ANY == "true" ]]; then
                 "$FZFM_EDITOR" "$selection"
                 resume_selection="$selection"
@@ -457,6 +459,7 @@ while true; do
         ;;
         ctrl-r)
             tput clear
+            __dotsAreSelected && continue
             source_file="$selection"
             printf '\n'
             read -r -p " ${grn}Rename ${source_file##*/} to: ${noc}" new_name
@@ -535,8 +538,8 @@ while true; do
             continue
         ;;
         ctrl-x)
-            __dotsAreSelected && continue
             tput clear
+            __dotsAreSelected && continue
             selected_items=("${fzf_output[@]:1}")
             __movePrompts() {
                 case $1 in

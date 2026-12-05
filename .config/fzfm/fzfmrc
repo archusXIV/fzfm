@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# ~/.config/fzfm/fzfmrc (v0.2.22)
+# ~/.config/fzfm/fzfmrc (v0.2.24)
 #
 #   $$$$$$$$\  $$$$$$$$\  $$$$$$$$\  $$\      $$\
 #   $$  _____| \____$$  | $$  _____| $$$\    $$$ |
@@ -14,28 +14,28 @@
 #
 # shellcheck disable=SC2034
 
-# terminal size (minimun TERM_LINES=35 to display all shortcuts)
-LINES=35
+# terminal size (minimun LINES=35 to display all shortcuts)
+LINES=36
 COLUMNS=130
 
+############### FZF OPTIONS ###############
 # Themes are located in ~/.config/fzfm/themerc
 # Available themes:
 #     default c64 dark embers gruvbox jellybeans
 #     molokai nord retro seoul256 solarized
-
 THEME=default
-
-############### FZF OPTIONS ###############
-# default, "<>", ">>", "->", etc
+# main fzfm border aspect: rounded, sharp, bold, double, block
+BORDER=bold
+# default, "<>", ">>", "->", etc...(2 special characters at most)
 POINTER_SHAPE=default
 # left/right, if unset then default=right
 PREVIEW_POS=
 # value% (use quotes), if unset then default=65%
-PREVIEW_WIDTH="65%"
+PREVIEW_WIDTH="67%"
 
 ################## TOOLS ##################
 # terminal text editor (opens within fzfm)
-FZFM_EDITOR=vim
+FZFM_EDITOR="${VISUAL:-vim}"
 IMAGE_VIEWER=sxiv
 FILE_INFO=exiftool
 MEDIA_INFO=mediainfo
@@ -49,9 +49,9 @@ IMAGE_EXTS="(.bmp|.gif|.jpe?g|.png|.tiff|.webp)"
 MEDIA_EXTS="(.aac|.avi|.flac|.mkv|.mov|.mp[3-4]?|.ogg|.wav|.webm|.wmv)"
 PLSTS_EXTS="(.asx|.m3u|.pls|.ra?m|.wpl|.xspf)"
 OTHER_EXTS="(.gz|.iso|.pdf|.rar|.xz|.zip|.zst)"
-# be careful when opening $OTHER_EXTS or files without extension
+# be asked or not before opening $OTHER_EXTS or files without extension
 # true/false
-OPEN_ANY=false
+OPEN_ANY=true
 
 ############### MPV OPTIONS ###############
 mpvOptions=(

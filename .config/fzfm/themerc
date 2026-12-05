@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ~/.config/fzfm/themerc (v0.2.22)
+# ~/.config/fzfm/themerc (v0.2.24)
 
 ###########################################################################
 #'########:'##::::'##:'########:'##::::'##:'########:'########:::'######::#
@@ -25,6 +25,7 @@ _fzfmColors() {
     case "$1" in
         default)
             # Here colors are not defined, your terminal values will be used.
+            # export FZF_DEFAULT_OPTS="--color=bg:$default_bg"
             export FZF_DEFAULT_OPTS=
         ;;
         c64)
@@ -110,6 +111,15 @@ _fzfmColors() {
                 --color=preview-bg:#3F3F3F,prompt:#98BEDE,hl+:#98BC99
             "
         ;;
+        simplicity)
+            export FZF_DEFAULT_OPTS="
+                --color=header:bold:#778899
+                --color=bg+:#1e1f29,bg:#1e1f29,border:#719872
+                --color=spinner:#BF5C56,hl:#D7BD8A,fg:#778899
+                --color=info:#97B19C,pointer:#BF5C56,fg+:#719872
+                --color=preview-bg:$default_bg,prompt:#BF5C56,hl+:#97B19C
+            "
+        ;;
         solarized)
             export FZF_DEFAULT_OPTS="
                 --color=header:bold:#859900
@@ -120,6 +130,7 @@ _fzfmColors() {
             "
         ;;
     esac
-    export -f _fzfmColors
 
 }
+
+export -f _fzfmColors
